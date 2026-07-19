@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birla Opus One | Pure Elegance Luxury Emulsion</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Experience the fluid luxury of Birla Opus One. A cinematic scroll experience revealing our Pure Elegance Luxury Emulsion, designed for premium walls.">
+  
+  <!-- Tailwind CSS CDN & Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <!-- Custom Tailwind Configuration from code.html -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            error: "#ffb4ab",
+            "on-secondary-fixed-variant": "#763300",
+            secondary: "#ffb68d",
+            "on-secondary-container": "#ffe7dc",
+            "surface-variant": "#323536",
+            "surface-container-high": "#282a2b",
+            "surface-container": "#1d2021",
+            "surface-bright": "#373a3b",
+            "on-primary-container": "#7999dc",
+            "tertiary-fixed-dim": "#9bd763",
+            "on-secondary-fixed": "#331200",
+            "on-tertiary-container": "#6fa83a",
+            "on-error-container": "#ffdad6",
+            tertiary: "#9bd763",
+            "primary-fixed-dim": "#aec6ff",
+            "inverse-primary": "#3c5d9c",
+            "tertiary-fixed": "#b5f47c",
+            outline: "#8e909b",
+            surface: "#111415",
+            "surface-dim": "#111415",
+            "on-tertiary-fixed-variant": "#295000",
+            "inverse-on-surface": "#2e3132",
+            primary: "#aec6ff",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#001a42",
+            "secondary-fixed": "#ffdbc9",
+            "primary-fixed": "#d8e2ff",
+            "on-background": "#e1e3e4",
+            "surface-container-highest": "#323536",
+            "on-tertiary": "#1b3700",
+            "on-tertiary-fixed": "#0d2000",
+            "secondary-fixed-dim": "#ffb68d",
+            background: "#111415",
+            "on-surface-variant": "#c4c6d2",
+            "on-error": "#690005",
+            "inverse-surface": "#e1e3e4",
+            "surface-container-lowest": "#0c0f10",
+            "secondary-container": "#ae4f00",
+            "on-primary-fixed-variant": "#224583",
+            "surface-container-low": "#191c1d",
+            "tertiary-container": "#1b3800",
+            "on-surface": "#e1e3e4",
+            "outline-variant": "#434750",
+            "on-primary": "#002e6a",
+            "on-secondary": "#532200",
+            "surface-tint": "#aec6ff",
+            "primary-container": "#002f6c"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            base: "8px",
+            "stack-md": "24px",
+            "margin-mobile": "16px",
+            "margin-desktop": "48px",
+            "stack-lg": "48px",
+            "container-max": "1280px",
+            gutter: "24px",
+            "stack-sm": "12px"
+          },
+          fontFamily: {
+            "display-lg": ["Montserrat"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Montserrat"],
+            "headline-md": ["Montserrat"],
+            "display-lg-mobile": ["Montserrat"]
+          },
+          fontSize: {
+            "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}],
+            "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600"}],
+            "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+            "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+            "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+            "headline-sm": ["24px", {lineHeight: "32px", fontWeight: "600"}],
+            "headline-md": ["32px", {lineHeight: "40px", fontWeight: "600"}],
+            "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}]
+          }
+        }
+      }
+    };
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+  <!-- Premium Preloader -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="brand-logo-large">Swami Paints</div>
+      <div class="loader-bar-container">
+        <div id="loader-progress-bar" class="loader-progress-bar"></div>
+      </div>
+      <div id="loader-percentage" class="loader-percentage">Loading Brilliance 0%</div>
+      <div class="loader-subtext">Preparing premium visual experience</div>
+    </div>
+  </div>
+
+  <!-- Background Canvas -->
+  <div class="canvas-container">
+    <canvas id="animation-canvas"></canvas>
+    <!-- Visual Glow Overlay for Swatches -->
+    <div id="color-glow-overlay" class="color-glow-overlay"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header class="navbar">
+    <div class="nav-logo">Swami Paints</div>
+    <nav class="nav-links">
+      <a href="#intro" class="nav-link active">Elegance</a>
+      <a href="#craft" class="nav-link">The Craft</a>
+      <a href="#technology" class="nav-link">Technology</a>
+      <a href="#shades" class="nav-link">Shades</a>
+    </nav>
+      <a href="https://wa.me/918208722694?text=Hi%20Swami%20Paints!%20I%20would%20like%20to%20enquire%20about%20Birla%20Opus%20One%20paint." target="_blank" rel="noopener noreferrer" class="whatsapp-nav-btn" title="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.061 3.969L0 16l4.2-.1c1.285.35 2.645.54 3.96.54h.003c4.367 0 7.927-3.558 7.93-7.93a7.861 7.861 0 0 0-2.592-5.718zm-5.607 11.23c-1.254 0-2.486-.337-3.568-.975l-.256-.15-2.493.653.665-2.43-.166-.264c-.7-1.116-1.07-2.412-1.07-3.748C1.113 4.14 4.205 1.048 8.006 1.048c1.837 0 3.563.717 4.861 2.016 1.3 1.299 2.016 3.025 2.014 4.864-.006 3.864-3.1 6.957-6.9 6.957zm3.791-5.187c-.207-.104-1.23-.607-1.42-.677-.19-.07-.33-.103-.47.103-.14.207-.54.677-.66.812-.12.135-.24.154-.45.05-.21-.104-.885-.326-1.688-1.043-.623-.556-1.043-1.243-1.165-1.452-.12-.207-.013-.32.093-.423.096-.093.207-.242.31-.363.104-.12.14-.207.21-.345.069-.138.034-.259-.017-.363-.05-.104-.47-1.134-.64-1.554-.17-.41-.35-.353-.47-.359-.12-.006-.26-.008-.4-.008s-.36.052-.55.259c-.19.207-.73.717-.73 1.748s.75 2.052 1.05 2.462c.3.41 1.48 2.262 3.58 3.167 2.1 1.05 2.1 1.05 2.1 1.05v.001c.42-.03.73-.13.88-.23.15-.1.35-.35.45-.69.1-.34.1-.64.07-.69-.03-.05-.11-.08-.31-.183z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+  </header>
+
+  <!-- Scroll Sections -->
+  <main id="scroll-wrapper">
+    
+    <!-- Section 1: Intro Title -->
+    <section id="intro" class="scroll-section scroll-active" data-section="0">
+      <div class="scroll-content center-align">
+        <h1 class="hero-title fade-in-up">Swami Paints</h1>
+        <p class="hero-subtitle fade-in-up delay-1">Authorized Birla Opus Partner</p>
+        <div class="scroll-indicator fade-in-up delay-2">
+          <div class="mouse-icon">
+            <div class="wheel"></div>
+          </div>
+          <span>Scroll to Paint Your World</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Craft Details -->
+    <section id="craft" class="scroll-section" data-section="1">
+      <div class="scroll-content left-align">
+        <div class="glass-card fade-in">
+          <span class="card-tagline">The Art of Opacity</span>
+          <h2>A Symphony of Light & Shade</h2>
+          <p style="color: #ffffff;">
+            Crafted for spaces that demand distinction. Birla Opus One Luxury Emulsion delivers a seamless, deep matte texture that interacts elegantly with modern interior lighting.
+          </p>
+          <div class="card-features">
+            <div class="feature-item">
+              <span class="feature-num">99%</span>
+              <span class="feature-label" style="color: #000000; font-weight: 600;">Light Absorption</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-num">Extra</span>
+              <span class="feature-label" style="color: #000000; font-weight: 600;">High Opacity Coverage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Technology details -->
+    <section id="technology" class="scroll-section" data-section="2">
+      <div class="scroll-content right-align">
+        <div class="glass-card fade-in">
+          <span class="card-tagline">Advanced Defense</span>
+          <h2>Engineered for Eternity</h2>
+          <p style="color: #ffffff;">
+            Equipped with proprietary stain-barrier polymers. Opus One forms a highly dense, hydrophobic protective shield that resists household stains and facilitates effortless cleaning.
+          </p>
+          <ul class="feature-list">
+            <li style="color: #ffffff;"><span>✦</span> Hydrophobic Shield Technology</li>
+            <li style="color: #ffffff;"><span>✦</span> High Scrubbing Durability</li>
+            <li style="color: #ffffff;"><span>✦</span> VOC-Free & Eco-Certified</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Shade Picker and Final Spec Reveal -->
+    <section id="shades" class="scroll-section" data-section="3">
+      <div class="scroll-content grid-layout">
+        
+        <!-- Left specs details -->
+        <div class="glass-card left-panel fade-in">
+          <span class="card-tagline">Technical Specs</span>
+          <h2>Birla Opus One</h2>
+          <div class="specs-grid">
+            <div class="spec-row">
+              <span class="spec-name">Gloss Rating</span>
+              <span class="spec-val">Rich Matte / Soft Sheen</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-name">Drying Time</span>
+              <span class="spec-val">30 - 45 Minutes (Touch Dry)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-name">Coverage</span>
+              <span class="spec-val">120 - 140 sq.ft/litre/2 coats</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-name">Warranty</span>
+              <span class="spec-val">8 Years Protective Shield</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paint Calculator Card -->
+        <div class="glass-card right-panel fade-in">
+          <span class="card-tagline">Utility Tool</span>
+          <h2>Paint Calculator</h2>
+          <p class="helper-text" style="margin-bottom: 1rem !important;">Estimate the quantity of paint required for your rooms.</p>
+          
+          <div class="calculator-inputs" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; text-align: left;">
+            <div>
+              <label for="calc-area" style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; display: block; margin-bottom: 0.4rem;">Carpet Area (sq. ft.)</label>
+              <input id="calc-area" type="number" value="500" min="10" max="10000" style="width: 100%; padding: 0.6rem 0.8rem; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff; font-family: var(--font-sans); outline: none;">
+            </div>
+            
+            <div>
+              <label for="calc-type" style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; display: block; margin-bottom: 0.4rem;">Select Product / Finish</label>
+              <select id="calc-type" style="width: 100%; padding: 0.6rem 0.8rem; background: #0d0d11; border: 1px solid var(--glass-border); border-radius: 4px; color: #fff; font-family: var(--font-sans); outline: none;">
+                <option value="130">Birla Opus Luxury Emulsion (Interior)</option>
+                <option value="65">Exterior Protection Coat</option>
+                <option value="15">Birla White Putty (Base Coat)</option>
+                <option value="16">JK Wall Putty (Base Coat)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 6px; padding: 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="text-align: left;">
+              <span style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Estimated Quantity</span>
+              <div id="calc-result" style="font-size: 1.8rem; font-weight: 700; color: var(--gold); font-family: var(--font-serif); margin-top: 0.2rem;">3.8 Liters</div>
+            </div>
+            <div style="text-align: right; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; line-height: 1.4;">
+              <div>Coats: 2 (Recommended)</div>
+            </div>
+          </div>
+          
+          <a id="calc-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="cta-button" style="text-align: center; text-decoration: none; display: block; width: 100%;">Enquire Quantity Quote</a>
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Swami Paints Appended Sections -->
+  <div id="swami-paints-sections" class="relative z-20 bg-background text-on-background w-full border-t border-outline/10">
+    
+    <!-- Difference & Collections Wrapper -->
+    <div class="max-w-[960px] mx-auto py-16 px-4">
+      <!-- Difference Section -->
+      <h2 class="text-white text-[28px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5 text-center">The Swami Paints Difference</h2>
+      <p class="text-on-surface-variant text-base font-normal leading-normal pb-8 pt-1 px-4 text-center max-w-2xl mx-auto">
+        As an authorized dealer of Birla Opus, we bring you uncompromised quality, an extensive palette of colors, and expert guidance to make your vision a reality.
+        Experience the difference of premium paints and personalized service.
+      </p>
+      
+      <h2 class="text-white text-[28px] font-bold leading-tight tracking-[-0.015em] pb-4 pt-5 mt-8 border-t border-white/5">Our Collections</h2>
+      
+      <!-- Product Collections Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-12 pt-2">
+        <!-- Card 1 -->
+        <div class="flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm border border-outline-variant hover:shadow-md transition-shadow duration-200">
+          <div class="h-48 w-full bg-surface-container-high relative">
+            <img class="w-full h-full object-cover" data-alt="A pristine, modern interior living space showcasing smooth, luxurious matte wall finishes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoTzEHYfKA5iQ_1jM-rPTbW478R424bitKzdhvNkl9gMq4sZIqWXG9W1M2yBne9FWIGSgzI3rs-r3uW2Lci7q4j9yt6pXnhheWW3XR-ORVAVWqHx5DqYTULPlIBgVCaDIVGJ70gWpdKj8qMm5pUPd4B6VqpzqbLW432lUeIrI1SUnYA8ZBMMBFhqBdiIlRKEflvlwOwLGSfE-2iLkF7djk45Cdn0-ONwIjQVcN5KtwiT8JDuBURfT0kw"/>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-headline-sm text-on-surface mb-2">Interior Excellence</h3>
+            <p class="text-body-md text-on-surface-variant flex-grow">Washable, durable, and stunning finishes for your indoor living spaces.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm border border-outline-variant hover:shadow-md transition-shadow duration-200">
+          <div class="h-48 w-full bg-surface-container-high relative">
+            <img class="w-full h-full object-cover" data-alt="A striking exterior shot of a modern home facade." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxfuT4-ykmP3vc6auz1ur9KVjUCTys2F9mo40Bs0sivH2FdsXwq4IfRk7n5phjBTHfx843OtXRhBv3bYIbiiOjl0qsssBlHLb7k0piuHxgIyC_QoldyLMFRDug0sgjSdaeSfQlBrh6h4Nh9D4MTIE96fuCAcS_pDZVkjD6SuaD-neDGKzotWTAp0khNPwBPt8hTfdVYsW0R_Q50oYXHY0c-enzBw-km263WMd0QfCRALt2L3slIlJBTA"/>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-headline-sm text-on-surface mb-2">Exterior Protection</h3>
+            <p class="text-body-md text-on-surface-variant flex-grow">Weather-resistant formulations that protect and beautify your home's facade.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="flex flex-col bg-surface rounded-xl overflow-hidden shadow-sm border border-outline-variant hover:shadow-md transition-shadow duration-200">
+          <div class="h-48 w-full bg-surface-container-high relative">
+            <img class="w-full h-full object-cover" data-alt="A close-up view of a textured, designer wall finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0SRVav_1VU_l22MC3b8csNPDQIekO-dhyZmljsZfSr53FJ3r5CWuMbPUBTMb0BR0IKiqBwusAybXmWg0CNSSunm-6WBXd1MA3L0UiELiDulaOYZJp21qi4w4oYqlAfqTiBEjLUjCqP1Tou1dFiiucZJWsZY2WfyUeA-dmOO1iME2uyPN0LkSm3X7fogoTS-_59FDbwIPkL1WHXLM_YPmTs_QaW2bwNOu473veIE_XwpdI7_WcQC7cnw"/>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-headline-sm text-on-surface mb-2">Designer Finishes</h3>
+            <p class="text-body-md text-on-surface-variant flex-grow">Unique textures and metallic effects to create stunning accent walls.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brands and Product Range Section -->
+    <section class="w-full bg-surface-container py-16 border-t border-white/5">
+      <div class="max-w-[960px] mx-auto px-4">
+        <h2 class="text-white text-[28px] font-bold leading-tight tracking-[-0.015em] mb-3 text-center md:text-left">Brands & Product Range</h2>
+        <p class="text-on-surface-variant text-base font-normal mb-10 max-w-2xl text-center md:text-left">
+          As premier dealers, we supply a comprehensive range of premium paint systems, wall preparation putties, and tile adhesive solutions.
+        </p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <!-- Item 1: Birla Opus -->
+          <div class="flex flex-col items-center text-center p-6 bg-surface-container-high rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+            <div class="w-16 h-16 bg-[#aec6ff]/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined" style="font-size: 32px;">format_paint</span>
+            </div>
+            <h3 class="text-white text-base font-semibold mb-1">Birla Opus</h3>
+            <span class="text-xs text-on-surface-variant">Premium Paints</span>
+          </div>
+
+          <!-- Item 2: Birla White Putty -->
+          <div class="flex flex-col items-center text-center p-6 bg-surface-container-high rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+            <div class="w-16 h-16 bg-[#aec6ff]/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined" style="font-size: 32px;">texture</span>
+            </div>
+            <h3 class="text-white text-base font-semibold mb-1">Birla White</h3>
+            <span class="text-xs text-on-surface-variant">Wall Putty</span>
+          </div>
+
+          <!-- Item 3: JK Wall Putty -->
+          <div class="flex flex-col items-center text-center p-6 bg-surface-container-high rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+            <div class="w-16 h-16 bg-[#aec6ff]/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined" style="font-size: 32px;">layers</span>
+            </div>
+            <h3 class="text-white text-base font-semibold mb-1">JK Putty</h3>
+            <span class="text-xs text-on-surface-variant">Wall Putty</span>
+          </div>
+
+          <!-- Item 4: Asian Paints -->
+          <div class="flex flex-col items-center text-center p-6 bg-surface-container-high rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+            <div class="w-16 h-16 bg-[#aec6ff]/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined" style="font-size: 32px;">palette</span>
+            </div>
+            <h3 class="text-white text-base font-semibold mb-1">Asian Paints</h3>
+            <span class="text-xs text-on-surface-variant">Paint Solutions</span>
+          </div>
+
+          <!-- Item 5: ROFF -->
+          <div class="flex flex-col items-center text-center p-6 bg-surface-container-high rounded-xl border border-outline-variant/30 hover:border-primary/50 hover:shadow-lg transition-all duration-300 col-span-2 md:col-span-1">
+            <div class="w-16 h-16 bg-[#aec6ff]/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined" style="font-size: 32px;">architecture</span>
+            </div>
+            <h3 class="text-white text-base font-semibold mb-1">ROFF</h3>
+            <span class="text-xs text-on-surface-variant">Tile Adhesives</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Visualizer Banner -->
+    <section class="w-full bg-primary-fixed py-16 px-6 md:px-12 flex justify-center items-center text-slate-900 border-t border-white/5">
+      <div class="max-w-[960px] w-full flex flex-col md:flex-row items-center gap-10">
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-headline-md text-on-primary-fixed mb-4">Visualize Your Dream Space</h2>
+          <p class="text-body-lg text-on-primary-fixed-variant max-w-lg">
+            Unsure about a color? Use our interactive virtual visualizer tool to see how different Birla Opus shades will look in your own room before you make a decision.
+          </p>
+        </div>
+        <div class="flex-1 w-full max-w-md rounded-2xl overflow-hidden shadow-lg border-4 border-surface">
+          <img class="w-full h-auto object-cover" data-alt="..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTV2hmMRQBOddS75H5E1CkojHVqdkzaxZsr_Q_TK4eb6JRstf5xCesAKkuZEnCwOxoWsU24jF7LLNur005lj_qu9r-X9wl28svdss0RYkFMpGHUdRASxXGEOWhx7f5VZpJ1brSxI-Xzf_DrOwcRHz3U5fL2XZm-UFebyqVbDSqXUNrMLwx36mI0MbGqgO29hLXSr5JjIAZqrCGGApSxiQmwcgtPa4pbZc1GbOSAdaX_wmUtAJE0J48lg"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process & Testimonials Section -->
+    <section class="w-full bg-surface py-16 flex justify-center border-t border-outline-variant/30">
+      <div class="max-w-[960px] w-full px-4 grid grid-cols-1 md:grid-cols-2 gap-12">
+        
+        <!-- Left: Process -->
+        <div>
+          <h2 class="text-headline-md text-on-surface mb-8 text-left">4-Step Painting Process</h2>
+          <div class="flex flex-col gap-6">
+            <!-- Step 1 -->
+            <div class="flex gap-4 items-start">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">1</div>
+              <div>
+                <h4 class="text-white text-base font-semibold mb-1">Book Inspection</h4>
+                <p class="text-on-surface-variant text-sm">Send us a message on WhatsApp. We will schedule a site visit and measurement audit.</p>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="flex gap-4 items-start">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">2</div>
+              <div>
+                <h4 class="text-white text-base font-semibold mb-1">Visualizer Consultation</h4>
+                <p class="text-on-surface-variant text-sm">We showcase Birla Opus digital wall visualizer and colors so you see the finishes inside your space.</p>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="flex gap-4 items-start">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">3</div>
+              <div>
+                <h4 class="text-white text-base font-semibold mb-1">Preparation & Putty</h4>
+                <p class="text-on-surface-variant text-sm">Our team applies Birla White or JK wall putty to cure dampness and establish a super-smooth primer surface.</p>
+              </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="flex gap-4 items-start">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">4</div>
+              <div>
+                <h4 class="text-white text-base font-semibold mb-1">Opus Luxury Topcoat</h4>
+                <p class="text-on-surface-variant text-sm">Applying premium Birla Opus topcoats with exact dilution ratios for custom textures, gloss, or matte depth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Testimonials -->
+        <div>
+          <h2 class="text-headline-md text-on-surface mb-8 text-left">Customer Testimonials</h2>
+          <div class="flex flex-col gap-6">
+            <!-- Review 1 -->
+            <div class="p-6 bg-surface-container rounded-xl border border-outline-variant/30">
+              <p class="text-on-surface-variant text-sm italic mb-4 leading-relaxed">
+                "The Birla Opus topcoat texture is outstanding. Swami Paints guided us through color selections using the visualizer, and the team completed the work smoothly. Best paint showroom in Amravati!"
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-white text-xs font-semibold">Rajesh K. (Amravati)</span>
+                <span class="text-primary text-[10px] uppercase font-bold tracking-wider">Verified Lead</span>
+              </div>
+            </div>
+            <!-- Review 2 -->
+            <div class="p-6 bg-surface-container rounded-xl border border-outline-variant/30">
+              <p class="text-on-surface-variant text-sm italic mb-4 leading-relaxed">
+                "ROFF adhesives solved all our tiling issue, and Birla White putty gave a marvelous smoothness to our bedroom walls. Very helpful advice and prompt delivery of paints."
+              </p>
+              <div class="flex justify-between items-center">
+                <span class="text-white text-xs font-semibold">Sneha S. (Akoli Road)</span>
+                <span class="text-primary text-[10px] uppercase font-bold tracking-wider">Verified Customer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Store Locator -->
+    <section class="w-full h-[500px] relative flex items-center justify-center overflow-hidden border-t border-white/5">
+      <!-- Background Map Image -->
+      <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3DONuKLcggfBLEPSBirQzApBV8hJ3fFnQJPGxO4wtVzA2uOh36OKIoBNF1e0TFL3rGmEfy5aLWSXE-jsKNHYrZ1fBAMjzEMv8VOn_CN83sfuoTwxn-lG4kPcIk30JADfpg_QJSIUP8odKWbRUSf4sKx6d7iZBma4qjw-G_AkpcrV57ypvGboXpDHgL1GUlwNVcbxfXLRpQxx9FOjNBI2Gzs45LPrlozX3jjp3_QMwnmMTTOS7qL0V2g')"></div>
+      <div class="absolute inset-0 bg-surface/30 backdrop-blur-[2px] z-0"></div>
+      <!-- Locator Card -->
+      <div class="relative z-10 bg-surface rounded-2xl shadow-xl p-8 max-w-md w-full mx-4 border border-outline-variant/30 text-center">
+        <div class="w-12 h-12 bg-primary-fixed text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined" style="font-size: 28px;">location_on</span>
+        </div>
+        <h2 class="text-headline-md text-on-surface mb-2">Our Store Location</h2>
+        <div class="text-body-md text-on-surface-variant mb-6 leading-relaxed text-center">
+          <p class="font-semibold text-white mb-2">Swami Paints Showroom</p>
+          <p>Shop Number 4,</p>
+          <p>Opposite side of Radhe Radhe Milk Dairy,</p>
+          <p>Akoli Road, Sai Nagar,</p>
+          <p>Amravati, Maharashtra 444607</p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Swami+Paints+Akoli+Road+Sai+Nagar+Amravati+444607" target="_blank" rel="noopener noreferrer" class="w-full inline-block bg-[#002f6c] text-slate-50 py-3 rounded-lg font-bold hover:bg-opacity-95 transition-all shadow-sm text-center">
+          Get Directions on Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest py-12 px-6 md:px-12 border-t border-outline-variant">
+      <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-3 text-on-surface">
+          <div class="size-6 text-primary">
+            <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+              <path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z"></path>
+            </svg>
+          </div>
+          <span class="text-lg font-bold tracking-tight">Swami Paints</span>
+        </div>
+
+        <div class="text-label-sm text-outline">
+          © 2024 Swami Paints. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive Popup Modal for consultation -->
+  <div id="consultation-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="close-modal">&times;</button>
+      <h2>Luxury Consultation</h2>
+      <p>Schedule a personal shade and space audit with Birla Opus decor experts.</p>
+      <form id="consult-form" onsubmit="event.preventDefault(); alert('Thank you! Our decor expert will reach out to you within 24 hours.'); document.getElementById('consultation-modal').classList.remove('active');">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <button type="submit" class="submit-button">Submit Details</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

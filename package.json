@@ -1,0 +1,13 @@
+{
+  "name": "swami-paints-scroll-animation",
+  "version": "1.0.0",
+  "description": "Premium Birla Opus paint bucket scroll-reveal animation website.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
