@@ -825,3 +825,41 @@ body::-webkit-scrollbar {
 #shades.scroll-section {
   padding-top: 12rem;
 }
+
+/* Instagram Nav Button Styles */
+.instagram-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(220, 39, 67, 0.2);
+}
+
+.instagram-nav-btn:hover {
+  filter: brightness(1.1);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(220, 39, 67, 0.4);
+  transform: translateY(-2px);
+}
+
+.instagram-nav-btn svg {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .instagram-nav-btn span {
+    display: none; /* Hide text on small mobiles to save space */
+  }
+  .instagram-nav-btn {
+    padding: 0.6rem;
+  }
+}
