@@ -69,6 +69,10 @@ function drawFrame(img) {
 
   if (canvasWidth === 0 || canvasHeight === 0 || imgWidth === 0 || imgHeight === 0) return;
 
+  // Set image smoothing quality to high for sharp, high-definition rendering
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
   // Determine cover scaling
   const scale = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
   const x = (canvasWidth / 2) - (imgWidth / 2) * scale;
