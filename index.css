@@ -820,3 +820,8 @@ body::-webkit-scrollbar {
     padding: 0.6rem;
   }
 }
+
+/* Position the Specs and Calculator section slightly lower to clear header */
+#shades.scroll-section {
+  padding-top: 12rem;
+}

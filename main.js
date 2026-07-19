@@ -165,29 +165,31 @@ function tickEngine() {
   if (img && img.complete) {
     drawFrame(img);
   }
-
   // Smoothly trigger text section animations in sync with the lerped frame changes
-  updateSectionTransitions(scrollFraction);
+  updateSectionTransitions();
 
   requestAnimationFrame(tickEngine);
 }
 
 // Handle active CSS states of HTML sections as scroll proceeds
-function updateSectionTransitions(scrollRatio) {
+function updateSectionTransitions() {
   const sections = document.querySelectorAll('.scroll-section');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  const viewportHeight = window.innerHeight || 800;
+  const scrollPosition = currentScrollY;
+
   let activeIndex = 0;
   
-  // Divide viewport mapping based on smooth scrollRatio
-  if (scrollRatio < 0.15) {
+  // Calculate based on exact viewport scroll offsets (100vh per section)
+  if (scrollPosition < 0.5 * viewportHeight) {
     activeIndex = 0;
-  } else if (scrollRatio >= 0.15 && scrollRatio < 0.48) {
+  } else if (scrollPosition >= 0.5 * viewportHeight && scrollPosition < 1.5 * viewportHeight) {
     activeIndex = 1;
-  } else if (scrollRatio >= 0.48 && scrollRatio < 0.78) {
+  } else if (scrollPosition >= 1.5 * viewportHeight && scrollPosition < 2.5 * viewportHeight) {
     activeIndex = 2;
   } else {
-    activeIndex = 3; // Section 4 (Specs & Calculator) remains active for scrollRatio >= 0.78
+    activeIndex = 3; // Section 4 (Specs & Calculator) remains active for scrollPosition >= 2.5 * viewportHeight
   }
 
   sections.forEach((sec, idx) => {
