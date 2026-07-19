@@ -139,7 +139,6 @@ function startVisualEngine() {
 
 function handleWindowScroll() {
   targetScrollY = window.scrollY;
-  updateSectionTransitions();
 }
 
 // Linear interpolation frame loop for smooth decel effect
@@ -167,33 +166,28 @@ function tickEngine() {
     drawFrame(img);
   }
 
+  // Smoothly trigger text section animations in sync with the lerped frame changes
+  updateSectionTransitions(scrollFraction);
+
   requestAnimationFrame(tickEngine);
 }
 
 // Handle active CSS states of HTML sections as scroll proceeds
-function updateSectionTransitions() {
+function updateSectionTransitions(scrollRatio) {
   const sections = document.querySelectorAll('.scroll-section');
   const navLinks = document.querySelectorAll('.nav-link');
-  
-  const paintsSections = document.getElementById('swami-paints-sections');
-  const animationScrollLimit = paintsSections ? paintsSections.offsetTop : (document.documentElement.scrollHeight - window.innerHeight);
-  
-  if (animationScrollLimit <= 0) return;
-  const scrollRatio = window.scrollY / animationScrollLimit;
 
   let activeIndex = 0;
   
-  // Divide viewport mapping
+  // Divide viewport mapping based on smooth scrollRatio
   if (scrollRatio < 0.15) {
     activeIndex = 0;
   } else if (scrollRatio >= 0.15 && scrollRatio < 0.48) {
     activeIndex = 1;
   } else if (scrollRatio >= 0.48 && scrollRatio < 0.78) {
     activeIndex = 2;
-  } else if (scrollRatio >= 0.78 && scrollRatio <= 1.05) {
-    activeIndex = 3;
   } else {
-    activeIndex = -1; // Deactivate all navbar highlights when scrolling past animation wrapper
+    activeIndex = 3; // Section 4 (Specs & Calculator) remains active for scrollRatio >= 0.78
   }
 
   sections.forEach((sec, idx) => {
